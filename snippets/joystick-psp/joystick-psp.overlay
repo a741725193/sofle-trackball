@@ -1,10 +1,11 @@
 /*
  * PSP-1000/2000/3000 analog thumbstick on the main/central (right) half.
  *
- * X = P0.05 (AIN3), Y = P0.28 (AIN4), VCC = 3.3 V, GND = GND.
+ * X = P0.28 (AIN4), Y = P0.02 (AIN0), VCC = 3.3 V, GND = GND.
+ * Stick click = P0.03 (GPIO, pulled up, shorted to GND when pressed).
  *
- * Matrix column 5 was moved from P0.28 to P0.17 (the unused OLED MOSI pad)
- * to free P0.28 for the joystick Y axis. See the right-half base overlay.
+ * The matrix columns that used P0.02 / P0.03 / P0.28 moved to P1.08 / P1.07 /
+ * P1.04; see the right-half base overlay.
  */
 #include <zephyr/dt-bindings/adc/adc.h>
 #include <zephyr/dt-bindings/adc/nrf-adc.h>
@@ -14,12 +15,12 @@
     #address-cells = <1>;
     #size-cells = <0>;
 
-    channel@3 {
-        reg = <3>;
+    channel@0 {
+        reg = <0>;
         zephyr,gain = "ADC_GAIN_1_6";
         zephyr,reference = "ADC_REF_INTERNAL";
         zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
-        zephyr,input-positive = <NRF_SAADC_AIN3>;
+        zephyr,input-positive = <NRF_SAADC_AIN0>;
         zephyr,resolution = <12>;
     };
 
@@ -33,11 +34,31 @@
     };
 };
 
+/*
+ * Joystick builds cannot keep the P0.02/P0.03/P0.28 columns: those pins are the
+ * stick axes and the click switch. Move the three columns to free pads. This
+ * override only applies to builds that include this snippet.
+ */
+&kscan0 {
+    col-gpios
+        = <&gpio0 19 (GPIO_ACTIVE_HIGH)>
+        , <&gpio1 12 (GPIO_ACTIVE_HIGH)>
+        , <&gpio1 14 (GPIO_ACTIVE_HIGH)>
+        , <&gpio1 8 (GPIO_ACTIVE_HIGH)>
+        , <&gpio1 7 (GPIO_ACTIVE_HIGH)>
+        , <&gpio1 4 (GPIO_ACTIVE_HIGH)>
+        , <&gpio1 9 (GPIO_ACTIVE_HIGH)>
+    ;
+};
+
 / {
     psp_joystick: psp_joystick {
         compatible = "tokyo2006,psp-joystick";
-        io-channels = <&adc 3>, <&adc 4>;
+        io-channels = <&adc 4>, <&adc 0>;
         io-channel-names = "x", "y";
+
+        button-gpios = <&gpio0 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        button-debounce-samples = <3>;
 
         deadzone-percent = <15>;
         center-x = <1920>;
