@@ -5,7 +5,7 @@
  * Stick click = P0.03 (GPIO, pulled up, shorted to GND when pressed).
  *
  * The matrix columns that used P0.02 / P0.03 / P0.28 moved to P1.08 / P1.07 /
- * P1.04; see the right-half base overlay.
+ * P1.04 in the right-half base overlay.
  */
 #include <zephyr/dt-bindings/adc/adc.h>
 #include <zephyr/dt-bindings/adc/nrf-adc.h>
@@ -32,23 +32,6 @@
         zephyr,input-positive = <NRF_SAADC_AIN4>;
         zephyr,resolution = <12>;
     };
-};
-
-/*
- * Joystick builds cannot keep the P0.02/P0.03/P0.28 columns: those pins are the
- * stick axes and the click switch. Move the three columns to free pads. This
- * override only applies to builds that include this snippet.
- */
-&kscan0 {
-    col-gpios
-        = <&gpio0 19 (GPIO_ACTIVE_HIGH)>
-        , <&gpio1 12 (GPIO_ACTIVE_HIGH)>
-        , <&gpio1 14 (GPIO_ACTIVE_HIGH)>
-        , <&gpio1 8 (GPIO_ACTIVE_HIGH)>
-        , <&gpio1 7 (GPIO_ACTIVE_HIGH)>
-        , <&gpio1 4 (GPIO_ACTIVE_HIGH)>
-        , <&gpio1 9 (GPIO_ACTIVE_HIGH)>
-    ;
 };
 
 / {
