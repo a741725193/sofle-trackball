@@ -1,3 +1,4 @@
 name: display-left-rolio
 append:
+  EXTRA_DTC_OVERLAY_FILE: display-left-rolio.overlay
   EXTRA_CONF_FILE: display-left-rolio.conf
