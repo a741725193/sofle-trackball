@@ -80,7 +80,7 @@ manifest:
     # ---- Peripheral-side display (Sharp LS013B7DH03 on the peripheral half) ----
     - name: zmk-module-peripheral-display
       remote: tokyo2006
-      revision: feat/operator-theme
+      revision: feat/rolio-theme
     - name: zmk-ls0xxvcom-driver
       remote: tokyo2006
     - name: prospector-zmk-module

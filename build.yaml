@@ -8,6 +8,12 @@ include:
     snippet: display-left display-left-operator
     artifact-name: sofle_trackball_left-display-operator
 
+  # Left half: LS013 + peripheral-display ROLIO theme (art + central status).
+  - board: eyelash_nano
+    shield: sofle_trackball_left peripheral_lcd_ls013
+    snippet: display-left display-left-rolio
+    artifact-name: sofle_trackball_left-display-rolio
+
   # Right half: TPS43 trackpad + forward status to the left display + Studio.
   - board: eyelash_nano
     shield: sofle_trackball_right
