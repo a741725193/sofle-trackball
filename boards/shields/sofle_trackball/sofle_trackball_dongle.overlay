@@ -16,16 +16,6 @@
         /delete-property/ zmk,backlight;
     };
 
-    battery_rgb: ws2812@0 {
-        compatible = "worldsemi,ws2812-spi";
-        reg = <0>;
-        chain-length = <3>;
-        spi-max-frequency = <4000000>;
-        spi-one-frame = <0x70>;
-        spi-zero-frame = <0x40>;
-        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
-    };
-
     mock_kscan: kscan_mock_0 {
         compatible = "zmk,kscan-mock";
         columns = <0>;
@@ -88,6 +78,16 @@
     pinctrl-0 = <&spi2_led_default>;
     pinctrl-1 = <&spi2_led_sleep>;
     pinctrl-names = "default", "sleep";
+
+    battery_rgb: ws2812@0 {
+        compatible = "worldsemi,ws2812-spi";
+        reg = <0>;
+        chain-length = <3>;
+        spi-max-frequency = <4000000>;
+        spi-one-frame = <0x70>;
+        spi-zero-frame = <0x40>;
+        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
+    };
 };
 
 &apds9960 {
