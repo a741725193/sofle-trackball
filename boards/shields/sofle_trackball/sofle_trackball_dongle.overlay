@@ -16,6 +16,19 @@
         /delete-property/ zmk,backlight;
     };
 
+    battery_rgb: battery_rgb {
+        compatible = "worldsemi,ws2812-gpio";
+        chain-length = <1>;
+        /* 64 MHz core. Values follow Zephyr's own formula (about
+         * 375/828/719/625 ns including the str instructions). */
+        delay-t0h = <22>;
+        delay-t0l = <51>;
+        delay-t1h = <44>;
+        delay-t1l = <38>;
+        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
+        gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+    };
+
     mock_kscan: kscan_mock_0 {
         compatible = "zmk,kscan-mock";
         columns = <0>;
@@ -58,38 +71,6 @@
  * panel write is lost (driver init still logs the orientation, screen stays
  * black). This dongle has no ALS: disable both.
  */
-&pinctrl {
-    spi2_led_default: spi2_led_default {
-        group1 {
-            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
-        };
-    };
-    spi2_led_sleep: spi2_led_sleep {
-        group1 {
-            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
-            low-power-enable;
-        };
-    };
-};
-
-&spi2 {
-    compatible = "nordic,nrf-spim";
-    status = "okay";
-    pinctrl-0 = <&spi2_led_default>;
-    pinctrl-1 = <&spi2_led_sleep>;
-    pinctrl-names = "default", "sleep";
-
-    battery_rgb: ws2812@0 {
-        compatible = "worldsemi,ws2812-spi";
-        reg = <0>;
-        chain-length = <1>;
-        spi-max-frequency = <4000000>;
-        spi-one-frame = <0x70>;
-        spi-zero-frame = <0x40>;
-        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
-    };
-};
-
 &apds9960 {
     status = "disabled";
 };
