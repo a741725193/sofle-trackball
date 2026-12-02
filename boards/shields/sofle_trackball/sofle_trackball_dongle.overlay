@@ -82,7 +82,7 @@
     battery_rgb: ws2812@0 {
         compatible = "worldsemi,ws2812-spi";
         reg = <0>;
-        chain-length = <3>;
+        chain-length = <1>;
         spi-max-frequency = <4000000>;
         spi-one-frame = <0x70>;
         spi-zero-frame = <0x40>;
