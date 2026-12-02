@@ -48,3 +48,11 @@
 &kscan0 {
     status = "disabled";
 };
+
+/*
+ * rgb.dtsi comes in with the shared sofle_trackball.dtsi and registers a
+ * ws2812 on SPI3 (reg 0) - the same bus and chip-select the Prospector
+ * ST7789 uses. On the dongle that node has no purpose (no underglow) and it
+ * keeps the panel from initialising, so drop it.
+ */
+/delete-node/ &led_strip;
