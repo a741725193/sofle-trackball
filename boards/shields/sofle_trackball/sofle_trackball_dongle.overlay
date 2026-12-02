@@ -18,7 +18,12 @@
 
     battery_rgb: battery_rgb {
         compatible = "worldsemi,ws2812-gpio";
-        chain-length = <3>;
+        chain-length = <1>;
+        /* The three LEDs are wired in parallel, so they are one pixel. */
+        delay-t0h = <22>;
+        delay-t0l = <51>;
+        delay-t1h = <44>;
+        delay-t1l = <38>;
         color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
         gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
     };
