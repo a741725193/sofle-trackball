@@ -88,7 +88,7 @@ manifest:
       remote: tokyo2006
     - name: prospector-zmk-module
       remote: tokyo2006
-      revision: main
+      revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
 
 
 
