@@ -10,6 +10,7 @@
 
 / {
     chosen {
+        zephyr,led-strip = &battery_rgb;
         zmk,kscan = &mock_kscan;
         /delete-property/ zmk,underglow;
         /delete-property/ zmk,backlight;
@@ -18,6 +19,12 @@
     battery_rgb: battery_rgb {
         compatible = "worldsemi,ws2812-gpio";
         chain-length = <3>;
+        /* 64 MHz core: the driver's defaults are tuned for 16 MHz, which
+         * produced ~1/4-width pulses and left the LEDs showing junk. */
+        delay-t0h = <12>;
+        delay-t0l = <32>;
+        delay-t1h = <28>;
+        delay-t1l = <24>;
         color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
         gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
     };
