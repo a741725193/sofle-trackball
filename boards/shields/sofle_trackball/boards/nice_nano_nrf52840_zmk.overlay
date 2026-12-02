@@ -4,7 +4,7 @@
  * the dongle looks dead even though USB works.
  */
 / {
-    ext_power: ext_power {
+    ext_power_vcc: ext_power_ctrl {
         compatible = "zmk,ext-power-generic";
         control-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
         init-delay-ms = <50>;
