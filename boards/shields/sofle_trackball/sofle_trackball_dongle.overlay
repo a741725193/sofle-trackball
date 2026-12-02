@@ -18,13 +18,7 @@
 
     battery_rgb: battery_rgb {
         compatible = "worldsemi,ws2812-gpio";
-        chain-length = <1>;
-        /* 64 MHz core. Values follow Zephyr's own formula (about
-         * 375/828/719/625 ns including the str instructions). */
-        delay-t0h = <22>;
-        delay-t0l = <51>;
-        delay-t1h = <44>;
-        delay-t1l = <38>;
+        chain-length = <3>;
         color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
         gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
     };
