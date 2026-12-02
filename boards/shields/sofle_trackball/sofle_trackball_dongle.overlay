@@ -88,7 +88,6 @@
     pinctrl-0 = <&spi2_led_default>;
     pinctrl-1 = <&spi2_led_sleep>;
     pinctrl-names = "default", "sleep";
-    cs-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
 };
 
 &apds9960 {
