@@ -56,3 +56,18 @@
  * keeps the panel from initialising, so drop it.
  */
 /delete-node/ &led_strip;
+
+/*
+ * The Prospector adapter's eyelash_nano overlay enables the APDS9960 ambient
+ * light sensor on i2c0 with default pins P0.17 (SCL) / P0.20 (SDA). P0.17 is
+ * the display's chip-select here, so i2c0 init steals the CS line and every
+ * panel write is lost (driver init still logs the orientation, screen stays
+ * black). This dongle has no ALS: disable both.
+ */
+&apds9960 {
+    status = "disabled";
+};
+
+&i2c0 {
+    status = "disabled";
+};
