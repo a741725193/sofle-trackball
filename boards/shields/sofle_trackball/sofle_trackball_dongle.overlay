@@ -19,7 +19,7 @@
         compatible = "worldsemi,ws2812-gpio";
         chain-length = <3>;
         color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
-        gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+        gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
     };
 
     mock_kscan: kscan_mock_0 {
