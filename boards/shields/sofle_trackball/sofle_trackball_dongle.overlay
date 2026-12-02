@@ -16,17 +16,14 @@
         /delete-property/ zmk,backlight;
     };
 
-    battery_rgb: battery_rgb {
-        compatible = "worldsemi,ws2812-gpio";
+    battery_rgb: ws2812@0 {
+        compatible = "worldsemi,ws2812-spi";
+        reg = <0>;
         chain-length = <3>;
-        /* 64 MHz core: the driver's defaults are tuned for 16 MHz, which
-         * produced ~1/4-width pulses and left the LEDs showing junk. */
-        delay-t0h = <12>;
-        delay-t0l = <32>;
-        delay-t1h = <28>;
-        delay-t1l = <24>;
+        spi-max-frequency = <4000000>;
+        spi-one-frame = <0x70>;
+        spi-zero-frame = <0x40>;
         color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
-        gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
     };
 
     mock_kscan: kscan_mock_0 {
@@ -71,6 +68,29 @@
  * panel write is lost (driver init still logs the orientation, screen stays
  * black). This dongle has no ALS: disable both.
  */
+&pinctrl {
+    spi2_led_default: spi2_led_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
+        };
+    };
+    spi2_led_sleep: spi2_led_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
+            low-power-enable;
+        };
+    };
+};
+
+&spi2 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    pinctrl-0 = <&spi2_led_default>;
+    pinctrl-1 = <&spi2_led_sleep>;
+    pinctrl-names = "default", "sleep";
+    cs-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+};
+
 &apds9960 {
     status = "disabled";
 };
