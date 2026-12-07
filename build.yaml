@@ -41,7 +41,7 @@ include:
   # Dongle central with Prospector display.
   - board: eyelash_nano
     shield: prospector_adapter sofle_trackball_dongle
-    snippet: studio-rpc-usb-uart dongle-central joystick-psp-dongle-central
+    snippet: studio-rpc-usb-uart dongle-central
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
     artifact-name: sofle_trackball_dongle-eyelash_nano
 
