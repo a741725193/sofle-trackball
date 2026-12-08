@@ -123,6 +123,8 @@ static void draw_screen(struct zmk_widget_status *widget) {
                                 360. / segments * j + gap / 2.0,
                                 360. / segments * (j + 1) - gap / 2.0, &arc_dsc);
             }
+        } else {
+            canvas_draw_arc(canvas, cx[i], cy[i], radius, 0, 360, &arc_dsc);
         }
 
         if (selected) {
