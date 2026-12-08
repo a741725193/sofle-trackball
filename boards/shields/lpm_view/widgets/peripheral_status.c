@@ -28,24 +28,43 @@ struct peripheral_status_state {
     bool connected;
 };
 
+extern const lv_img_dsc_t peripheral_scene;
+
+/* Split link state, drawn left of the battery: check when the halves are
+ * connected, cross when they are not. */
+static void draw_link_icon(lv_obj_t *canvas, bool connected) {
+    lv_draw_line_dsc_t line_dsc;
+    init_line_dsc(&line_dsc, LVGL_FOREGROUND, 3);
+
+    if (connected) {
+        const lv_point_t points[] = {{6, 11}, {12, 17}, {24, 3}};
+        canvas_draw_line(canvas, points, 3, &line_dsc);
+    } else {
+        const lv_point_t down[] = {{7, 4}, {23, 18}};
+        const lv_point_t up[] = {{23, 4}, {7, 18}};
+        canvas_draw_line(canvas, down, 2, &line_dsc);
+        canvas_draw_line(canvas, up, 2, &line_dsc);
+    }
+}
+
 static void draw_screen(struct zmk_widget_status *widget) {
     lv_obj_t *canvas = lv_obj_get_child(widget->obj, 0);
     const struct status_state *state = &widget->state;
 
     lv_draw_rect_dsc_t bg_dsc;
     init_rect_dsc(&bg_dsc, LVGL_BACKGROUND);
-    lv_draw_label_dsc_t label16;
-    init_label_dsc(&label16, LVGL_FOREGROUND, &lv_font_montserrat_20, LV_TEXT_ALIGN_LEFT);
 
     canvas_draw_rect(canvas, 0, 0, PERIPHERAL_WIDTH, PERIPHERAL_HEIGHT, &bg_dsc);
 
-    draw_battery_at(canvas, 2, 4, state);
-    canvas_draw_text(canvas, 40, 4, 30, &label16,
-                     state->connected ? LV_SYMBOL_WIFI : LV_SYMBOL_CLOSE);
+    /* Battery, exactly where the central half draws it. */
+    draw_battery_at(canvas, 38, 4, state);
 
-    lv_draw_label_dsc_t label_center;
-    init_label_dsc(&label_center, LVGL_FOREGROUND, &lv_font_montserrat_20, LV_TEXT_ALIGN_CENTER);
-    canvas_draw_text(canvas, 2, 124, 68, &label_center, "LEFT");
+    draw_link_icon(canvas, state->connected);
+
+    /* Static art fills everything below the status row. */
+    lv_draw_image_dsc_t img_dsc;
+    lv_draw_image_dsc_init(&img_dsc);
+    canvas_draw_img(canvas, 0, 24, &peripheral_scene, &img_dsc);
 }
 
 static void set_battery_status(struct zmk_widget_status *widget,
