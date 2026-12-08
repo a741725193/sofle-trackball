@@ -77,24 +77,27 @@ static void draw_screen(struct zmk_widget_status *widget) {
 
     /* Transport indicator, upper middle. */
     bool usb_transport = state->selected_endpoint.transport == ZMK_TRANSPORT_USB;
+    bool ble_empty = !state->active_profile_bonded;
     char output_text[10] = {};
-    switch (state->selected_endpoint.transport) {
-    case ZMK_TRANSPORT_USB:
-        strcat(output_text, "USB");
-        break;
-    case ZMK_TRANSPORT_BLE:
-        if (state->active_profile_bonded) {
+    if (ble_empty) {
+        strcat(output_text, LV_SYMBOL_SETTINGS);
+    } else {
+        switch (state->selected_endpoint.transport) {
+        case ZMK_TRANSPORT_USB:
+            strcat(output_text, "USB");
+            break;
+        case ZMK_TRANSPORT_BLE:
             if (state->active_profile_connected) {
                 strcat(output_text, LV_SYMBOL_WIFI);
             } else {
                 strcat(output_text, LV_SYMBOL_CLOSE);
             }
-        } else {
-            strcat(output_text, LV_SYMBOL_SETTINGS);
+            break;
         }
-        break;
     }
-    if (usb_transport) {
+    if (ble_empty) {
+        canvas_draw_text(canvas, 2, 2, 30, &label16_left, output_text);
+    } else if (usb_transport) {
         canvas_draw_text(canvas, 2, 6, 30, &label8_left, output_text);
     } else {
         canvas_draw_text(canvas, 2, 2, 30, &label16_left, output_text);
@@ -139,7 +142,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
 
         char label[2];
         snprintf(label, sizeof(label), "%d", i);
-        canvas_draw_text(canvas, cx[i] - 8, cy[i] - 9, 16,
+        canvas_draw_text(canvas, cx[i] - 8, cy[i] - 11, 16,
                          selected ? &label18_bg : &label18, label);
     }
 
