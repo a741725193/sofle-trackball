@@ -47,8 +47,8 @@ static void draw_screen(struct zmk_widget_status *widget) {
     lv_draw_rect_dsc_t bg_dsc;
     init_rect_dsc(&bg_dsc, LVGL_BACKGROUND);
 
-    lv_draw_label_dsc_t label16_left;
-    init_label_dsc(&label16_left, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_LEFT);
+    lv_draw_label_dsc_t label12_left;
+    init_label_dsc(&label12_left, LVGL_FOREGROUND, &lv_font_montserrat_12, LV_TEXT_ALIGN_LEFT);
     lv_draw_label_dsc_t label20_center;
     init_label_dsc(&label20_center, LVGL_FOREGROUND, &lv_font_montserrat_20, LV_TEXT_ALIGN_CENTER);
     lv_draw_label_dsc_t label18;
@@ -85,7 +85,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
         }
         break;
     }
-    canvas_draw_text(canvas, 2, 4, 30, &label16_left, output_text);
+    canvas_draw_text(canvas, 2, 4, 30, &label12_left, output_text);
 
     /* BLE profile indicators, middle. */
     static const int cx[NICEVIEW_PROFILE_COUNT] = {20, 52, 36, 20, 52};
