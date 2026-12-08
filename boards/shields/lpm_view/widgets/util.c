@@ -8,8 +8,6 @@
 #include <zephyr/kernel.h>
 #include "util.h"
 
-LV_IMG_DECLARE(bolt);
-
 void rotate_canvas(lv_obj_t *canvas) {
     uint8_t *buf = lv_canvas_get_draw_buf(canvas)->data;
     static uint8_t buf_copy[CANVAS_BUF_SIZE];
@@ -32,12 +30,6 @@ void draw_battery_at(lv_obj_t *canvas, lv_coord_t x, lv_coord_t y,
     canvas_draw_rect(canvas, x + 2, y + 2, (state->battery + 2) / 4, 8, &rect_fg_dsc);
     canvas_draw_rect(canvas, x + 30, y + 3, 3, 6, &rect_fg_dsc);
     canvas_draw_rect(canvas, x + 31, y + 4, 1, 4, &rect_bg_dsc);
-
-    if (state->charging) {
-        lv_draw_image_dsc_t img_dsc;
-        lv_draw_image_dsc_init(&img_dsc);
-        canvas_draw_img(canvas, x + 9, y - 3, &bolt, &img_dsc);
-    }
 }
 
 void draw_battery(lv_obj_t *canvas, const struct status_state *state) {
