@@ -55,6 +55,8 @@ static void draw_screen(struct zmk_widget_status *widget) {
 
     lv_draw_label_dsc_t label8_left;
     init_label_dsc(&label8_left, LVGL_FOREGROUND, &lv_font_unscii_8, LV_TEXT_ALIGN_LEFT);
+    lv_draw_label_dsc_t label12_left;
+    init_label_dsc(&label12_left, LVGL_FOREGROUND, &lv_font_montserrat_12, LV_TEXT_ALIGN_LEFT);
     lv_draw_label_dsc_t label20_center;
     init_label_dsc(&label20_center, LVGL_FOREGROUND, &lv_font_montserrat_20, LV_TEXT_ALIGN_CENTER);
     lv_draw_label_dsc_t label18;
@@ -74,6 +76,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
     draw_battery_at(canvas, 38, 4, state);
 
     /* Transport indicator, upper middle. */
+    bool usb_transport = state->selected_endpoint.transport == ZMK_TRANSPORT_USB;
     char output_text[10] = {};
     switch (state->selected_endpoint.transport) {
     case ZMK_TRANSPORT_USB:
@@ -91,7 +94,11 @@ static void draw_screen(struct zmk_widget_status *widget) {
         }
         break;
     }
-    canvas_draw_text(canvas, 2, 6, 30, &label8_left, output_text);
+    if (usb_transport) {
+        canvas_draw_text(canvas, 2, 6, 30, &label8_left, output_text);
+    } else {
+        canvas_draw_text(canvas, 2, 4, 30, &label12_left, output_text);
+    }
 
     /* Caps Lock indicator, centered below the battery row. */
     if (state->caps_lock) {
@@ -115,13 +122,12 @@ static void draw_screen(struct zmk_widget_status *widget) {
         if (state->profiles_connected[i]) {
             canvas_draw_arc(canvas, cx[i], cy[i], radius, 0, 360, &arc_dsc);
         } else if (state->profiles_bonded[i]) {
-            const int segments = 8;
-            const int gap = 20;
+            const int gap_deg = 18;
 
-            for (int j = 0; j < segments; ++j) {
-                canvas_draw_arc(canvas, cx[i], cy[i], radius,
-                                360. / segments * j + gap / 2.0,
-                                360. / segments * (j + 1) - gap / 2.0, &arc_dsc);
+            for (int q = 0; q < 4; ++q) {
+                int start = q * 90 + gap_deg / 2;
+                int end = (q + 1) * 90 - gap_deg / 2;
+                canvas_draw_arc(canvas, cx[i], cy[i], radius, start, end, &arc_dsc);
             }
         } else {
             canvas_draw_arc(canvas, cx[i], cy[i], radius, 0, 360, &arc_dsc);

@@ -33,6 +33,7 @@ config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
 
 config NICE_VIEW_WIDGET_STATUS
     bool "Custom JDI LPM009M360A status widget"
+    select LV_FONT_MONTSERRAT_12
     select LV_FONT_MONTSERRAT_16
     select LV_FONT_MONTSERRAT_20
     select LV_FONT_UNSCII_8
