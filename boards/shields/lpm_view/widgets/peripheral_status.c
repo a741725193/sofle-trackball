@@ -30,20 +30,17 @@ struct peripheral_status_state {
 
 extern const lv_img_dsc_t peripheral_scene;
 
-/* Split link state, drawn left of the battery: check when the halves are
- * connected, cross when they are not. */
-static void draw_link_icon(lv_obj_t *canvas, bool connected) {
-    lv_draw_line_dsc_t line_dsc;
-    init_line_dsc(&line_dsc, LVGL_FOREGROUND, 3);
+/* Split link state, drawn left of the battery: LINK when the halves are
+ * connected, NO LINK (two lines) when they are not. */
+static void draw_link_label(lv_obj_t *canvas, bool connected) {
+    lv_draw_label_dsc_t label8;
+    init_label_dsc(&label8, LVGL_FOREGROUND, &lv_font_unscii_8, LV_TEXT_ALIGN_LEFT);
 
     if (connected) {
-        const lv_point_t points[] = {{6, 11}, {12, 17}, {24, 3}};
-        canvas_draw_line(canvas, points, 3, &line_dsc);
+        canvas_draw_text(canvas, 2, 6, 34, &label8, "LINK");
     } else {
-        const lv_point_t down[] = {{7, 4}, {23, 18}};
-        const lv_point_t up[] = {{23, 4}, {7, 18}};
-        canvas_draw_line(canvas, down, 2, &line_dsc);
-        canvas_draw_line(canvas, up, 2, &line_dsc);
+        canvas_draw_text(canvas, 2, 2, 34, &label8, "NO");
+        canvas_draw_text(canvas, 2, 10, 34, &label8, "LINK");
     }
 }
 
@@ -59,7 +56,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
     /* Battery, exactly where the central half draws it. */
     draw_battery_at(canvas, 38, 4, state);
 
-    draw_link_icon(canvas, state->connected);
+    draw_link_label(canvas, state->connected);
 
     /* Static art fills everything below the status row. */
     lv_draw_image_dsc_t img_dsc;
