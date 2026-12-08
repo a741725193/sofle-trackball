@@ -31,6 +31,7 @@ struct status_state {
     bool active_profile_bonded;
     bool profiles_connected[NICEVIEW_PROFILE_COUNT];
     bool profiles_bonded[NICEVIEW_PROFILE_COUNT];
+    bool caps_lock;
     uint8_t layer_index;
     const char *layer_label;
 #else

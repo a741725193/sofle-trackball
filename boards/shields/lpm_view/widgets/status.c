@@ -19,10 +19,12 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include <zmk/events/ble_active_profile_changed.h>
 #include <zmk/events/endpoint_changed.h>
 #include <zmk/events/layer_state_changed.h>
+#include <zmk/events/hid_indicators_changed.h>
 #include <zmk/usb.h>
 #include <zmk/ble.h>
 #include <zmk/endpoints.h>
 #include <zmk/keymap.h>
+#include <zmk/hid_indicators.h>
 
 static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
@@ -38,6 +40,10 @@ struct output_status_state {
 struct layer_status_state {
     zmk_keymap_layer_index_t index;
     const char *label;
+};
+
+struct hid_indicators_state {
+    bool caps_lock;
 };
 
 static void draw_screen(struct zmk_widget_status *widget) {
@@ -57,7 +63,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
     init_label_dsc(&label18_bg, LVGL_BACKGROUND, &lv_font_montserrat_18, LV_TEXT_ALIGN_CENTER);
 
     lv_draw_arc_dsc_t arc_dsc;
-    init_arc_dsc(&arc_dsc, LVGL_FOREGROUND, 2);
+    init_arc_dsc(&arc_dsc, LVGL_FOREGROUND, 3);
     lv_draw_arc_dsc_t arc_fill_dsc;
     init_arc_dsc(&arc_fill_dsc, LVGL_FOREGROUND, 10);
 
@@ -87,10 +93,21 @@ static void draw_screen(struct zmk_widget_status *widget) {
     }
     canvas_draw_text(canvas, 2, 4, 30, &label12_left, output_text);
 
+    /* Caps Lock indicator under the battery. */
+    if (state->caps_lock) {
+        lv_draw_rect_dsc_t caps_bg_dsc;
+        init_rect_dsc(&caps_bg_dsc, LVGL_FOREGROUND);
+        canvas_draw_rect(canvas, 38, 20, 34, 14, &caps_bg_dsc);
+    }
+    lv_draw_label_dsc_t caps_dsc;
+    init_label_dsc(&caps_dsc, state->caps_lock ? LVGL_BACKGROUND : LVGL_FOREGROUND,
+                   &lv_font_montserrat_12, LV_TEXT_ALIGN_CENTER);
+    canvas_draw_text(canvas, 38, 21, 34, &caps_dsc, "CAPS");
+
     /* BLE profile indicators, middle. */
     static const int cx[NICEVIEW_PROFILE_COUNT] = {20, 52, 36, 20, 52};
     static const int cy[NICEVIEW_PROFILE_COUNT] = {56, 56, 80, 104, 104};
-    const int radius = 10;
+    const int radius = 11;
 
     for (int i = 0; i < NICEVIEW_PROFILE_COUNT; i++) {
         bool selected = i == state->active_profile_index;
@@ -109,7 +126,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
         }
 
         if (selected) {
-            canvas_draw_arc(canvas, cx[i], cy[i], radius - 2, 0, 359, &arc_fill_dsc);
+            canvas_draw_arc(canvas, cx[i], cy[i], radius - 1, 0, 359, &arc_fill_dsc);
         }
 
         char label[2];
@@ -230,6 +247,27 @@ ZMK_DISPLAY_WIDGET_LISTENER(widget_layer_status, struct layer_status_state, laye
 
 ZMK_SUBSCRIPTION(widget_layer_status, zmk_layer_state_changed);
 
+static struct hid_indicators_state hid_indicators_get_state(const zmk_event_t *eh) {
+    zmk_hid_indicators_t indicators = zmk_hid_indicators_get_current_profile();
+    return (struct hid_indicators_state){.caps_lock = (indicators & BIT(1)) != 0};
+}
+
+static void set_hid_indicators(struct zmk_widget_status *widget, struct hid_indicators_state state) {
+    widget->state.caps_lock = state.caps_lock;
+    draw_screen(widget);
+}
+
+static void hid_indicators_update_cb(struct hid_indicators_state state) {
+    struct zmk_widget_status *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node) {
+        set_hid_indicators(widget, state);
+    }
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_hid_indicators, struct hid_indicators_state,
+                            hid_indicators_update_cb, hid_indicators_get_state)
+ZMK_SUBSCRIPTION(widget_hid_indicators, zmk_hid_indicators_changed);
+
 int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     widget->obj = lv_obj_create(parent);
     lv_obj_set_size(widget->obj, JDI_WIDTH, JDI_HEIGHT);
@@ -248,6 +286,7 @@ int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     widget_battery_status_init();
     widget_output_status_init();
     widget_layer_status_init();
+    widget_hid_indicators_init();
 
     draw_screen(widget);
 
