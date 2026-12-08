@@ -53,8 +53,8 @@ static void draw_screen(struct zmk_widget_status *widget) {
     lv_draw_rect_dsc_t bg_dsc;
     init_rect_dsc(&bg_dsc, LVGL_BACKGROUND);
 
-    lv_draw_label_dsc_t label12_left;
-    init_label_dsc(&label12_left, LVGL_FOREGROUND, &lv_font_montserrat_12, LV_TEXT_ALIGN_LEFT);
+    lv_draw_label_dsc_t label8_left;
+    init_label_dsc(&label8_left, LVGL_FOREGROUND, &lv_font_unscii_8, LV_TEXT_ALIGN_LEFT);
     lv_draw_label_dsc_t label20_center;
     init_label_dsc(&label20_center, LVGL_FOREGROUND, &lv_font_montserrat_20, LV_TEXT_ALIGN_CENTER);
     lv_draw_label_dsc_t label18;
@@ -91,7 +91,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
         }
         break;
     }
-    canvas_draw_text(canvas, 2, 4, 30, &label12_left, output_text);
+    canvas_draw_text(canvas, 2, 6, 30, &label8_left, output_text);
 
     /* Caps Lock indicator, centered below the battery row. */
     if (state->caps_lock) {
@@ -101,8 +101,8 @@ static void draw_screen(struct zmk_widget_status *widget) {
     }
     lv_draw_label_dsc_t caps_dsc;
     init_label_dsc(&caps_dsc, state->caps_lock ? LVGL_BACKGROUND : LVGL_FOREGROUND,
-                   &lv_font_montserrat_12, LV_TEXT_ALIGN_CENTER);
-    canvas_draw_text(canvas, 19, 21, 34, &caps_dsc, "CAPS");
+                   &lv_font_unscii_8, LV_TEXT_ALIGN_CENTER);
+    canvas_draw_text(canvas, 19, 23, 34, &caps_dsc, "CAPS");
 
     /* BLE profile indicators, middle. */
     static const int cx[NICEVIEW_PROFILE_COUNT] = {20, 52, 36, 20, 52};
