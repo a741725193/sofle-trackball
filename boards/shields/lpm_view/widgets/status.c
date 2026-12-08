@@ -93,16 +93,16 @@ static void draw_screen(struct zmk_widget_status *widget) {
     }
     canvas_draw_text(canvas, 2, 4, 30, &label12_left, output_text);
 
-    /* Caps Lock indicator under the battery. */
+    /* Caps Lock indicator, centered below the battery row. */
     if (state->caps_lock) {
         lv_draw_rect_dsc_t caps_bg_dsc;
         init_rect_dsc(&caps_bg_dsc, LVGL_FOREGROUND);
-        canvas_draw_rect(canvas, 38, 20, 34, 14, &caps_bg_dsc);
+        canvas_draw_rect(canvas, 19, 20, 34, 14, &caps_bg_dsc);
     }
     lv_draw_label_dsc_t caps_dsc;
     init_label_dsc(&caps_dsc, state->caps_lock ? LVGL_BACKGROUND : LVGL_FOREGROUND,
                    &lv_font_montserrat_12, LV_TEXT_ALIGN_CENTER);
-    canvas_draw_text(canvas, 38, 21, 34, &caps_dsc, "CAPS");
+    canvas_draw_text(canvas, 19, 21, 34, &caps_dsc, "CAPS");
 
     /* BLE profile indicators, middle. */
     static const int cx[NICEVIEW_PROFILE_COUNT] = {20, 52, 36, 20, 52};
