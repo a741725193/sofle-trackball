@@ -1,4 +1,4 @@
-/*
+﻿/*
  *
  * Copyright (c) 2023 The ZMK Contributors
  * SPDX-License-Identifier: MIT
@@ -35,7 +35,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
     lv_draw_rect_dsc_t bg_dsc;
     init_rect_dsc(&bg_dsc, LVGL_BACKGROUND);
     lv_draw_label_dsc_t label16;
-    init_label_dsc(&label16, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_LEFT);
+    init_label_dsc(&label16, LVGL_FOREGROUND, &lv_font_montserrat_20, LV_TEXT_ALIGN_LEFT);
 
     canvas_draw_rect(canvas, 0, 0, PERIPHERAL_WIDTH, PERIPHERAL_HEIGHT, &bg_dsc);
 
@@ -44,7 +44,7 @@ static void draw_screen(struct zmk_widget_status *widget) {
                      state->connected ? LV_SYMBOL_WIFI : LV_SYMBOL_CLOSE);
 
     lv_draw_label_dsc_t label_center;
-    init_label_dsc(&label_center, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_CENTER);
+    init_label_dsc(&label_center, LVGL_FOREGROUND, &lv_font_montserrat_20, LV_TEXT_ALIGN_CENTER);
     canvas_draw_text(canvas, 2, 124, 68, &label_center, "LEFT");
 }
 
