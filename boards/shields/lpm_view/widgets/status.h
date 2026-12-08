@@ -11,8 +11,8 @@
 #include <zephyr/kernel.h>
 #include "util.h"
 
-#define JDI_WIDTH 144
-#define JDI_HEIGHT 72
+#define JDI_WIDTH 72
+#define JDI_HEIGHT 144
 #define JDI_BUF_SIZE                                                                               \
     LV_CANVAS_BUF_SIZE(JDI_WIDTH, JDI_HEIGHT, LV_COLOR_FORMAT_GET_BPP(CANVAS_COLOR_FORMAT),        \
                        LV_DRAW_BUF_STRIDE_ALIGN)

@@ -11,10 +11,16 @@
 #include <zephyr/kernel.h>
 #include "util.h"
 
+#define PERIPHERAL_WIDTH 72
+#define PERIPHERAL_HEIGHT 144
+#define PERIPHERAL_BUF_SIZE                                                                        \
+    LV_CANVAS_BUF_SIZE(PERIPHERAL_WIDTH, PERIPHERAL_HEIGHT,                                        \
+                       LV_COLOR_FORMAT_GET_BPP(CANVAS_COLOR_FORMAT), LV_DRAW_BUF_STRIDE_ALIGN)
+
 struct zmk_widget_status {
     sys_snode_t node;
     lv_obj_t *obj;
-    lv_color_t cbuf[CANVAS_SIZE * CANVAS_SIZE];
+    uint8_t cbuf[PERIPHERAL_BUF_SIZE];
     struct status_state state;
 };
 

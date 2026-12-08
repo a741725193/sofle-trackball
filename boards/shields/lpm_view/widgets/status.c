@@ -69,13 +69,13 @@ static void draw_screen(struct zmk_widget_status *widget) {
     lv_draw_arc_dsc_t arc_fill_dsc;
     init_arc_dsc(&arc_fill_dsc, LVGL_FOREGROUND, 8);
 
-    /* Fill the whole 144x72 panel, including the edge columns. */
+    /* Fill the whole 72x144 panel, including the edge columns. */
     canvas_draw_rect(canvas, 0, 0, JDI_WIDTH, JDI_HEIGHT, &bg_dsc);
 
-    /* Battery, upper left. */
-    draw_battery_at(canvas, 2, 4, state);
+    /* Battery, upper right. */
+    draw_battery_at(canvas, 38, 4, state);
 
-    /* Transport indicator, below the battery. */
+    /* Transport indicator, upper middle. */
     char output_text[10] = {};
     switch (state->selected_endpoint.transport) {
     case ZMK_TRANSPORT_USB:
@@ -93,12 +93,12 @@ static void draw_screen(struct zmk_widget_status *widget) {
         }
         break;
     }
-    canvas_draw_text(canvas, 2, 20, 44, &label16, output_text);
+    canvas_draw_text(canvas, 22, 4, 16, &label16, output_text);
 
-    /* WPM number and sparkline, lower left. */
+    /* WPM number and sparkline, upper left. */
     char wpm_text[6] = {};
     snprintf(wpm_text, sizeof(wpm_text), "%d", state->wpm[9]);
-    canvas_draw_text(canvas, 2, 34, 44, &label8, wpm_text);
+    canvas_draw_text(canvas, 2, 26, 20, &label8, wpm_text);
 
     int max = 0;
     int min = 256;
@@ -119,14 +119,14 @@ static void draw_screen(struct zmk_widget_status *widget) {
 
     lv_point_t points[10];
     for (int i = 0; i < 10; i++) {
-        points[i].x = 2 + i * 4;
-        points[i].y = 66 - (state->wpm[i] - min) * 20 / range;
+        points[i].x = 2 + i * 2;
+        points[i].y = 24 - (state->wpm[i] - min) * 18 / range;
     }
     canvas_draw_line(canvas, points, 10, &line_dsc);
 
     /* BLE profile indicators, middle. */
-    static const int cx[NICEVIEW_PROFILE_COUNT] = {56, 76, 66, 56, 76};
-    static const int cy[NICEVIEW_PROFILE_COUNT] = {16, 16, 34, 52, 52};
+    static const int cx[NICEVIEW_PROFILE_COUNT] = {20, 52, 36, 20, 52};
+    static const int cy[NICEVIEW_PROFILE_COUNT] = {64, 64, 84, 104, 104};
     const int radius = 8;
 
     for (int i = 0; i < NICEVIEW_PROFILE_COUNT; i++) {
@@ -155,13 +155,13 @@ static void draw_screen(struct zmk_widget_status *widget) {
                          selected ? &label14_bg : &label14, label);
     }
 
-    /* Layer name, right side. */
+    /* Layer name, bottom. */
     if (state->layer_label == NULL || strlen(state->layer_label) == 0) {
         char text[10] = {};
         snprintf(text, sizeof(text), "L%d", state->layer_index);
-        canvas_draw_text(canvas, 90, 28, 52, &label14, text);
+        canvas_draw_text(canvas, 2, 124, 68, &label14, text);
     } else {
-        canvas_draw_text(canvas, 90, 28, 52, &label14, state->layer_label);
+        canvas_draw_text(canvas, 2, 124, 68, &label14, state->layer_label);
     }
 }
 

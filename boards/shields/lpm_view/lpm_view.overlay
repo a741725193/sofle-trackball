@@ -10,11 +10,11 @@
         compatible = "jdi,lpm009m360a";
         spi-max-frequency = <1000000>;
         reg = <0>;
-        width = <144>;
-        height = <72>;
+        width = <72>;
+        height = <144>;
         color_mode = [02];
-        reverse = <1>;
-        rotation = <1>;
+        reverse = <0>;
+        rotation = <0>;
     };
 };
 
