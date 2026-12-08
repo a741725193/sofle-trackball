@@ -1,9 +1,9 @@
 /*
- *
  * Copyright (c) 2025 The ZMK Contributors
  * SPDX-License-Identifier: MIT
- *
  */
+
+#include <string.h>
 
 #include <zephyr/kernel.h>
 
@@ -46,29 +46,37 @@ struct wpm_status_state {
     uint8_t wpm;
 };
 
-static void draw_top(lv_obj_t *widget, const struct status_state *state) {
-    lv_obj_t *canvas = lv_obj_get_child(widget, 0);
+static void draw_screen(struct zmk_widget_status *widget) {
+    lv_obj_t *canvas = lv_obj_get_child(widget->obj, 0);
+    const struct status_state *state = &widget->state;
 
-    lv_draw_label_dsc_t label_dsc;
-    init_label_dsc(&label_dsc, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_RIGHT);
-    lv_draw_label_dsc_t label_dsc_wpm;
-    init_label_dsc(&label_dsc_wpm, LVGL_FOREGROUND, &lv_font_unscii_8, LV_TEXT_ALIGN_RIGHT);
-    lv_draw_rect_dsc_t rect_black_dsc;
-    init_rect_dsc(&rect_black_dsc, LVGL_BACKGROUND);
-    lv_draw_rect_dsc_t rect_white_dsc;
-    init_rect_dsc(&rect_white_dsc, LVGL_FOREGROUND);
+    lv_draw_rect_dsc_t bg_dsc;
+    init_rect_dsc(&bg_dsc, LVGL_BACKGROUND);
+
+    lv_draw_label_dsc_t label16;
+    init_label_dsc(&label16, LVGL_FOREGROUND, &lv_font_montserrat_16, LV_TEXT_ALIGN_LEFT);
+    lv_draw_label_dsc_t label14;
+    init_label_dsc(&label14, LVGL_FOREGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
+    lv_draw_label_dsc_t label14_bg;
+    init_label_dsc(&label14_bg, LVGL_BACKGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
+    lv_draw_label_dsc_t label8;
+    init_label_dsc(&label8, LVGL_FOREGROUND, &lv_font_unscii_8, LV_TEXT_ALIGN_RIGHT);
+
     lv_draw_line_dsc_t line_dsc;
     init_line_dsc(&line_dsc, LVGL_FOREGROUND, 1);
+    lv_draw_arc_dsc_t arc_dsc;
+    init_arc_dsc(&arc_dsc, LVGL_FOREGROUND, 2);
+    lv_draw_arc_dsc_t arc_fill_dsc;
+    init_arc_dsc(&arc_fill_dsc, LVGL_FOREGROUND, 8);
 
-    // Fill background
-    lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
+    /* Fill the whole 144x72 panel, including the edge columns. */
+    canvas_draw_rect(canvas, 0, 0, JDI_WIDTH, JDI_HEIGHT, &bg_dsc);
 
-    // Draw battery
-    draw_battery(canvas, state);
+    /* Battery, upper left. */
+    draw_battery_at(canvas, 2, 4, state);
 
-    // Draw output status
+    /* Transport indicator, below the battery. */
     char output_text[10] = {};
-
     switch (state->selected_endpoint.transport) {
     case ZMK_TRANSPORT_USB:
         strcat(output_text, LV_SYMBOL_USB);
@@ -85,16 +93,12 @@ static void draw_top(lv_obj_t *widget, const struct status_state *state) {
         }
         break;
     }
+    canvas_draw_text(canvas, 2, 20, 44, &label16, output_text);
 
-    canvas_draw_text(canvas, 0, 0, CANVAS_SIZE, &label_dsc, output_text);
-
-    // Draw WPM
-    canvas_draw_rect(canvas, 0, 21, 68, 42, &rect_white_dsc);
-    canvas_draw_rect(canvas, 1, 22, 66, 40, &rect_black_dsc);
-
+    /* WPM number and sparkline, lower left. */
     char wpm_text[6] = {};
     snprintf(wpm_text, sizeof(wpm_text), "%d", state->wpm[9]);
-    canvas_draw_text(canvas, 42, 52, 24, &label_dsc_wpm, wpm_text);
+    canvas_draw_text(canvas, 2, 34, 44, &label8, wpm_text);
 
     int max = 0;
     int min = 256;
@@ -115,93 +119,50 @@ static void draw_top(lv_obj_t *widget, const struct status_state *state) {
 
     lv_point_t points[10];
     for (int i = 0; i < 10; i++) {
-        points[i].x = 2 + i * 7;
-        points[i].y = 60 - (state->wpm[i] - min) * 36 / range;
+        points[i].x = 2 + i * 4;
+        points[i].y = 66 - (state->wpm[i] - min) * 20 / range;
     }
     canvas_draw_line(canvas, points, 10, &line_dsc);
 
-    // Rotate canvas
-    rotate_canvas(canvas);
-}
-
-static void draw_middle(lv_obj_t *widget, const struct status_state *state) {
-    lv_obj_t *canvas = lv_obj_get_child(widget, 1);
-
-    lv_draw_rect_dsc_t rect_black_dsc;
-    init_rect_dsc(&rect_black_dsc, LVGL_BACKGROUND);
-    lv_draw_rect_dsc_t rect_white_dsc;
-    init_rect_dsc(&rect_white_dsc, LVGL_FOREGROUND);
-    lv_draw_arc_dsc_t arc_dsc;
-    init_arc_dsc(&arc_dsc, LVGL_FOREGROUND, 2);
-    lv_draw_arc_dsc_t arc_dsc_filled;
-    init_arc_dsc(&arc_dsc_filled, LVGL_FOREGROUND, 9);
-    lv_draw_label_dsc_t label_dsc;
-    init_label_dsc(&label_dsc, LVGL_FOREGROUND, &lv_font_montserrat_18, LV_TEXT_ALIGN_CENTER);
-    lv_draw_label_dsc_t label_dsc_black;
-    init_label_dsc(&label_dsc_black, LVGL_BACKGROUND, &lv_font_montserrat_18, LV_TEXT_ALIGN_CENTER);
-
-    // Fill background
-    lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
-
-    // Draw circles
-    int circle_offsets[NICEVIEW_PROFILE_COUNT][2] = {
-        {13, 13}, {55, 13}, {34, 34}, {13, 55}, {55, 55},
-    };
+    /* BLE profile indicators, middle. */
+    static const int cx[NICEVIEW_PROFILE_COUNT] = {56, 76, 66, 56, 76};
+    static const int cy[NICEVIEW_PROFILE_COUNT] = {16, 16, 34, 52, 52};
+    const int radius = 8;
 
     for (int i = 0; i < NICEVIEW_PROFILE_COUNT; i++) {
         bool selected = i == state->active_profile_index;
 
         if (state->profiles_connected[i]) {
-            canvas_draw_arc(canvas, circle_offsets[i][0], circle_offsets[i][1], 13, 0, 360,
-                            &arc_dsc);
+            canvas_draw_arc(canvas, cx[i], cy[i], radius, 0, 360, &arc_dsc);
         } else if (state->profiles_bonded[i]) {
             const int segments = 8;
             const int gap = 20;
-            for (int j = 0; j < segments; ++j)
-                canvas_draw_arc(canvas, circle_offsets[i][0], circle_offsets[i][1], 13,
+
+            for (int j = 0; j < segments; ++j) {
+                canvas_draw_arc(canvas, cx[i], cy[i], radius,
                                 360. / segments * j + gap / 2.0,
                                 360. / segments * (j + 1) - gap / 2.0, &arc_dsc);
+            }
         }
 
         if (selected) {
-            canvas_draw_arc(canvas, circle_offsets[i][0], circle_offsets[i][1], 9, 0, 359,
-                            &arc_dsc_filled);
+            canvas_draw_arc(canvas, cx[i], cy[i], radius - 2, 0, 359, &arc_fill_dsc);
         }
 
         char label[2];
         snprintf(label, sizeof(label), "%d", i + 1);
-        canvas_draw_text(canvas, circle_offsets[i][0] - 8, circle_offsets[i][1] - 10, 16,
-                         (selected ? &label_dsc_black : &label_dsc), label);
+        canvas_draw_text(canvas, cx[i] - 6, cy[i] - 7, 12,
+                         selected ? &label14_bg : &label14, label);
     }
 
-    // Rotate canvas
-    rotate_canvas(canvas);
-}
-
-static void draw_bottom(lv_obj_t *widget, const struct status_state *state) {
-    lv_obj_t *canvas = lv_obj_get_child(widget, 2);
-
-    lv_draw_rect_dsc_t rect_black_dsc;
-    init_rect_dsc(&rect_black_dsc, LVGL_BACKGROUND);
-    lv_draw_label_dsc_t label_dsc;
-    init_label_dsc(&label_dsc, LVGL_FOREGROUND, &lv_font_montserrat_14, LV_TEXT_ALIGN_CENTER);
-
-    // Fill background
-    lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
-
-    // Draw layer
+    /* Layer name, right side. */
     if (state->layer_label == NULL || strlen(state->layer_label) == 0) {
         char text[10] = {};
-
-        sprintf(text, "LAYER %i", state->layer_index);
-
-        canvas_draw_text(canvas, 0, 5, 68, &label_dsc, text);
+        snprintf(text, sizeof(text), "L%d", state->layer_index);
+        canvas_draw_text(canvas, 90, 28, 52, &label14, text);
     } else {
-        canvas_draw_text(canvas, 0, 5, 68, &label_dsc, state->layer_label);
+        canvas_draw_text(canvas, 90, 28, 52, &label14, state->layer_label);
     }
-
-    // Rotate canvas
-    rotate_canvas(canvas);
 }
 
 static void set_battery_status(struct zmk_widget_status *widget,
@@ -212,7 +173,7 @@ static void set_battery_status(struct zmk_widget_status *widget,
 
     widget->state.battery = state.level;
 
-    draw_top(widget->obj, &widget->state);
+    draw_screen(widget);
 }
 
 static void battery_status_update_cb(struct battery_status_state state) {
@@ -250,8 +211,7 @@ static void set_output_status(struct zmk_widget_status *widget,
         widget->state.profiles_bonded[i] = state->profiles_bonded[i];
     }
 
-    draw_top(widget->obj, &widget->state);
-    draw_middle(widget->obj, &widget->state);
+    draw_screen(widget);
 }
 
 static void output_status_update_cb(struct output_status_state state) {
@@ -288,7 +248,7 @@ static void set_layer_status(struct zmk_widget_status *widget, struct layer_stat
     widget->state.layer_index = state.index;
     widget->state.layer_label = state.label;
 
-    draw_bottom(widget->obj, &widget->state);
+    draw_screen(widget);
 }
 
 static void layer_status_update_cb(struct layer_status_state state) {
@@ -313,7 +273,7 @@ static void set_wpm_status(struct zmk_widget_status *widget, struct wpm_status_s
     }
     widget->state.wpm[9] = state.wpm;
 
-    draw_top(widget->obj, &widget->state);
+    draw_screen(widget);
 }
 
 static void wpm_status_update_cb(struct wpm_status_state state) {
@@ -331,22 +291,25 @@ ZMK_SUBSCRIPTION(widget_wpm_status, zmk_wpm_state_changed);
 
 int zmk_widget_status_init(struct zmk_widget_status *widget, lv_obj_t *parent) {
     widget->obj = lv_obj_create(parent);
-    lv_obj_set_size(widget->obj, 144, 72);
-    lv_obj_t *top = lv_canvas_create(widget->obj);
-    lv_obj_align(top, LV_ALIGN_TOP_LEFT, 76, 2);
-    lv_canvas_set_buffer(top, widget->cbuf, CANVAS_SIZE, CANVAS_SIZE, CANVAS_COLOR_FORMAT);
-    lv_obj_t *middle = lv_canvas_create(widget->obj);
-    lv_obj_align(middle, LV_ALIGN_TOP_LEFT, 20, 2);
-    lv_canvas_set_buffer(middle, widget->cbuf2, CANVAS_SIZE, CANVAS_SIZE, CANVAS_COLOR_FORMAT);
-    lv_obj_t *bottom = lv_canvas_create(widget->obj);
-    lv_obj_align(bottom, LV_ALIGN_TOP_LEFT, -48, 2);
-    lv_canvas_set_buffer(bottom, widget->cbuf3, CANVAS_SIZE, CANVAS_SIZE, CANVAS_COLOR_FORMAT);
+    lv_obj_set_size(widget->obj, JDI_WIDTH, JDI_HEIGHT);
+    lv_obj_set_style_border_width(widget->obj, 0, 0);
+    lv_obj_set_style_pad_all(widget->obj, 0, 0);
+    lv_obj_set_style_radius(widget->obj, 0, 0);
+    lv_obj_set_style_bg_opa(widget->obj, LV_OPA_TRANSP, 0);
+
+    lv_obj_t *canvas = lv_canvas_create(widget->obj);
+    lv_obj_align(canvas, LV_ALIGN_TOP_LEFT, 0, 0);
+    lv_obj_set_style_border_width(canvas, 0, 0);
+    lv_obj_set_style_pad_all(canvas, 0, 0);
+    lv_canvas_set_buffer(canvas, widget->cbuf, JDI_WIDTH, JDI_HEIGHT, CANVAS_COLOR_FORMAT);
 
     sys_slist_append(&widgets, &widget->node);
     widget_battery_status_init();
     widget_output_status_init();
     widget_layer_status_init();
     widget_wpm_status_init();
+
+    draw_screen(widget);
 
     return 0;
 }

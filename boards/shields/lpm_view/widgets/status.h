@@ -11,12 +11,16 @@
 #include <zephyr/kernel.h>
 #include "util.h"
 
+#define JDI_WIDTH 144
+#define JDI_HEIGHT 72
+#define JDI_BUF_SIZE                                                                               \
+    LV_CANVAS_BUF_SIZE(JDI_WIDTH, JDI_HEIGHT, LV_COLOR_FORMAT_GET_BPP(CANVAS_COLOR_FORMAT),        \
+                       LV_DRAW_BUF_STRIDE_ALIGN)
+
 struct zmk_widget_status {
     sys_snode_t node;
     lv_obj_t *obj;
-    uint8_t cbuf[CANVAS_BUF_SIZE];
-    uint8_t cbuf2[CANVAS_BUF_SIZE];
-    uint8_t cbuf3[CANVAS_BUF_SIZE];
+    uint8_t cbuf[JDI_BUF_SIZE];
     struct status_state state;
 };
 
