@@ -1,0 +1,7 @@
+file_format: "1"
+id: lpm_view
+name: JDI LPM009M360A view
+type: shield
+url: https://github.com/a741725193/ZMK-JDI
+features:
+  - display

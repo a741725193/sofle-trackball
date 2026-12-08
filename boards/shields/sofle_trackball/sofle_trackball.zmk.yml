@@ -11,6 +11,8 @@ features:
 
   - underglow
 
+  - display
+
 siblings:
   - sofle_trackball_left
   - sofle_trackball_right

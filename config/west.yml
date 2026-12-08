@@ -71,6 +71,11 @@ manifest:
       remote: a741725193
       revision: v4.0
 
+    # JDI LPM009M360A display driver used by the lpm_view shield
+    - name: ZMK-JDI
+      remote: a741725193
+      revision: master
+
 
 
 
