@@ -1,12 +1,22 @@
 ---
-# TEST-LCD: receiver (dongle) only.
+# TEST-LCD: matched set for the dongle + both halves.
 #
-# The left/right halves keep the firmware that is already on them; building
-# them here would produce a right-half central image and is deliberately left
-# out. This branch exists to build the receiver that pairs with both halves.
+#  - receiver: ZMK-DONGLE-LCD dongle shield (central, portrait A UI)
+#  - right: peripheral role (keymap/behavior live on the central)
+#  - left: unchanged peripheral
+#
+# USB stays enabled on the halves.
 include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: dongle-lcd-test-lcd
+    artifact-name: 1-receiver-dongle
+
+  - board: eyelash_nano
+    shield: sofle_trackball_left nice_view
+    artifact-name: 2-keyboard-left
+
+  - board: eyelash_nano
+    shield: sofle_trackball_right nice_view
+    artifact-name: 3-keyboard-right
