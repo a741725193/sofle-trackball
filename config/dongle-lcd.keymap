@@ -1,0 +1,8 @@
+/*
+ * TEST-LCD receiver keymap.
+ *
+ * ZMK looks for <shield>.keymap in this config directory; the dongle shield is
+ * named dongle-lcd. Reuse the shared Sofle keymap so the receiver compiles the
+ * same layers as the halves.
+ */
+#include "sofle_trackball.keymap"

@@ -71,6 +71,17 @@ manifest:
       remote: a741725193
       revision: v4.0
 
+    # ---- TEST-LCD: receiver (dongle) shield, referenced as a module ----
+    # prospector_adapter provides the ST7789 panel wiring; ZMK-DONGLE-LCD
+    # provides the dongle-lcd shield and the portrait A UI. Both are used as
+    # modules only; their own config/ directories are not used here.
+    - name: prospector-zmk-module
+      remote: tokyo2006
+      revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
+    - name: ZMK-DONGLE-LCD
+      remote: a741725193
+      revision: 2c9f4af80210e8897670eabde356c781cf8ec318
+
 
 
 
