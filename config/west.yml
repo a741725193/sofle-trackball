@@ -75,6 +75,11 @@ manifest:
     # prospector_adapter provides the ST7789 panel wiring; ZMK-DONGLE-LCD
     # provides the dongle-lcd shield and the portrait A UI. Both are used as
     # modules only; their own config/ directories are not used here.
+    # tps43-input-module defines the ZMK_TPS43_* symbols enabled by the
+    # dongle shield conf.
+    - name: tps43-input-module
+      remote: tokyo2006
+      revision: feat/tps43-split-relay-main
     - name: prospector-zmk-module
       remote: tokyo2006
       revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
