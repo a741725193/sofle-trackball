@@ -1,19 +1,26 @@
 ---
-# TEST-LCD: radius vs remove_style_all.
-#   36 = plain object with LV_RADIUS_CIRCLE
-#   37 = same but after lv_obj_remove_style_all()
+# TEST-LCD: count vs nesting for the eye widgets.
+#   38 = 8 flat rounded boxes
+#   39 = one 4-level nested eye
+#   40 = two full eyes (like a_eye)
 include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=36 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: T36-radius
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=38 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: T38-eight-round
 
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=37 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: T37-radius-reset
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=39 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: T39-one-eye
+
+  - board: eyelash_nano
+    shield: prospector_adapter dongle-lcd
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=40 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: T40-two-eyes
 
   - board: eyelash_nano
     shield: sofle_trackball_right
