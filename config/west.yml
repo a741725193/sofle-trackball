@@ -1,4 +1,4 @@
-manifest:
+﻿manifest:
   version: 1.2
   defaults:
     remote: cormoran
@@ -85,7 +85,7 @@ manifest:
       revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
     - name: ZMK-DONGLE-LCD
       remote: a741725193
-      revision: 2c9f4af80210e8897670eabde356c781cf8ec318
+      revision: cc6004917e3c3b2dbd40ca8d03f85085c41e210b
 
 
 
