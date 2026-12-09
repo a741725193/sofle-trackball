@@ -85,7 +85,7 @@
       revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
     - name: ZMK-DONGLE-LCD
       remote: a741725193
-      revision: 66d0639047a714d8d3226d6f5012f67eb2dc1f42
+      revision: b888cbe8464f9199cddf9b5e74c79185b0888b9d
 
 
 
