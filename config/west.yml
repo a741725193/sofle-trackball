@@ -82,10 +82,10 @@
       revision: feat/tps43-split-relay-main
     - name: prospector-zmk-module
       remote: tokyo2006
-      revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
+      revision: 
     - name: ZMK-DONGLE-LCD
       remote: a741725193
-      revision: f76560c16e7b8b9c4a30f9aaba8441604214eb3e
+      revision: 
 
 
 
