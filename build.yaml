@@ -1,11 +1,11 @@
 ---
-# TEST-LCD: matched set for the dongle + both halves.
+# TEST-LCD: receiver + right peripheral, built the new_trackpad way.
 #
 #  - receiver: ZMK-DONGLE-LCD dongle shield (central, portrait A UI)
-#  - right: peripheral role (keymap/behavior live on the central)
-#  - left: unchanged peripheral
+#  - right:    new_trackpad's working peripheral recipe
+#              (peripheral-right + trackball-paw3222-peripheral), USB kept on
 #
-# USB stays enabled on the halves.
+# The left half is not built here; it is not being tested yet.
 include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
@@ -14,9 +14,7 @@ include:
     artifact-name: 1-receiver-dongle
 
   - board: eyelash_nano
-    shield: sofle_trackball_left nice_view
-    artifact-name: 2-keyboard-left
-
-  - board: eyelash_nano
-    shield: sofle_trackball_right nice_view
+    shield: sofle_trackball_right
+    snippet: trackball-paw3222 trackball-paw3222-peripheral peripheral-right
+    cmake-args: -DCONFIG_ZMK_USB=y
     artifact-name: 3-keyboard-right

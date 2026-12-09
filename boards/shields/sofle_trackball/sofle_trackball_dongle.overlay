@@ -10,9 +10,22 @@
 
 / {
     chosen {
+        zephyr,led-strip = &battery_rgb;
         zmk,kscan = &mock_kscan;
         /delete-property/ zmk,underglow;
         /delete-property/ zmk,backlight;
+    };
+
+    battery_rgb: battery_rgb {
+        compatible = "worldsemi,ws2812-gpio";
+        chain-length = <1>;
+        /* The three LEDs are wired in parallel, so they are one pixel. */
+        delay-t0h = <22>;
+        delay-t0l = <51>;
+        delay-t1h = <44>;
+        delay-t1l = <38>;
+        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
+        gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
     };
 
     mock_kscan: kscan_mock_0 {
@@ -25,19 +38,42 @@
     split_inputs {
         #address-cells = <1>;
         #size-cells = <0>;
-        trackball_split: trackball_split@0 {
+        pointer_split: pointer_split@0 {
             compatible = "zmk,input-split";
             reg = <0>;
         };
     };
 
-    trackball_listener {
+    pointer_listener {
         compatible = "zmk,input-listener";
-        device = <&trackball_split>;
+        device = <&pointer_split>;
         input-processors = <&mouse_runtime_input_processor>;
     };
 };
 
 &kscan0 {
+    status = "disabled";
+};
+
+/*
+ * rgb.dtsi comes in with the shared sofle_trackball.dtsi and registers a
+ * ws2812 on SPI3 (reg 0) - the same bus and chip-select the Prospector
+ * ST7789 uses. On the dongle that node has no purpose (no underglow) and it
+ * keeps the panel from initialising, so drop it.
+ */
+/delete-node/ &led_strip;
+
+/*
+ * The Prospector adapter's eyelash_nano overlay enables the APDS9960 ambient
+ * light sensor on i2c0 with default pins P0.17 (SCL) / P0.20 (SDA). P0.17 is
+ * the display's chip-select here, so i2c0 init steals the CS line and every
+ * panel write is lost (driver init still logs the orientation, screen stays
+ * black). This dongle has no ALS: disable both.
+ */
+&apds9960 {
+    status = "disabled";
+};
+
+&i2c0 {
     status = "disabled";
 };
