@@ -85,7 +85,7 @@ manifest:
       revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
     - name: ZMK-DONGLE-LCD
       remote: a741725193
-      revision: ae0995d3c1613ca30c54bfcd27189e80fb250662
+      revision: 1155f6c040f0373ffdfb4e31c9fb2a106ed28cea
 
 
 
