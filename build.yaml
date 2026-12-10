@@ -1,26 +1,19 @@
 ﻿---
-# TEST-LCD: footer bisect (module fonts everywhere else).
-#   70 = footer panel only     (no key tiles, no labels)
-#   71 = footer panel + 5 key tiles (no labels)
-#   72 = footer complete (panel + tiles + labels)  == current X6
+# TEST-LCD: footer label bisect.
+#   73 = condensed face + LONG_CLIP (no ellipsis measurement)
+#   74 = FG_Medium_20 + LONG_DOT   (same mechanism as the failing X6)
 include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=70 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: Z70-footer-panel
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=73 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: Z73-label-clip
 
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=71 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: Z71-footer-keys
-
-  - board: eyelash_nano
-    shield: prospector_adapter dongle-lcd
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=72 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: Z72-footer-full
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=74 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: Z74-label-fg-dot
 
   - board: eyelash_nano
     shield: sofle_trackball_right
