@@ -1,26 +1,19 @@
 ---
-# TEST-LCD: state-read bisect part 2. Stage 0 in every variant (no widget work).
-#   N3 = endpoint + keymap layer/mods
-#   N4 = endpoint + BLE bond scan
-#   N5 = endpoint + caps/WPM
+# TEST-LCD: all state readers, with bigger stacks.
+#   K1 = stage 0 (read everything, draw nothing)
+#   K2 = stage 7 (full UI)
 include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_UPDATE_STAGE=0 -DCONFIG_ZMK_DONGLE_LCD_STATE_MODE=3 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: N3-keymap
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_UPDATE_STAGE=0 -DCONFIG_ZMK_WPM=y -DCONFIG_SYSTEM_WORKQUEUE_STACK_SIZE=8192 -DCONFIG_ZMK_DISPLAY_DEDICATED_THREAD_STACK_SIZE=8192 -DCONFIG_LV_Z_FLUSH_THREAD_STACK_SIZE=4096 -DCONFIG_MAIN_STACK_SIZE=12288 -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: K1-bigstack-state
 
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_UPDATE_STAGE=0 -DCONFIG_ZMK_DONGLE_LCD_STATE_MODE=4 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: N4-bonds
-
-  - board: eyelash_nano
-    shield: prospector_adapter dongle-lcd
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_UPDATE_STAGE=0 -DCONFIG_ZMK_DONGLE_LCD_STATE_MODE=5 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: N5-caps-wpm
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_UPDATE_STAGE=7 -DCONFIG_ZMK_WPM=y -DCONFIG_SYSTEM_WORKQUEUE_STACK_SIZE=8192 -DCONFIG_ZMK_DISPLAY_DEDICATED_THREAD_STACK_SIZE=8192 -DCONFIG_LV_Z_FLUSH_THREAD_STACK_SIZE=4096 -DCONFIG_MAIN_STACK_SIZE=12288 -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: K2-bigstack-full
 
   - board: eyelash_nano
     shield: sofle_trackball_right
