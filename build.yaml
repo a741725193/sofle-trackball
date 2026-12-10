@@ -1,11 +1,18 @@
 ﻿---
-# TEST-LCD: 20 labels using the generated 12px font (Tahoma 12).
+# TEST-LCD: module fonts probe.
+#   66 = FG_Medium_20, 67 = DINish_Medium_24
 include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=65 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: V65-custom12
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=66 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: M66-font-fg20
+
+  - board: eyelash_nano
+    shield: prospector_adapter dongle-lcd
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=67 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: M67-font-dinish
 
   - board: eyelash_nano
     shield: sofle_trackball_right
