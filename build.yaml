@@ -1,18 +1,18 @@
 ﻿---
-# TEST-LCD: module fonts probe.
-#   66 = FG_Medium_20, 67 = DINish_Medium_24
+# TEST-LCD: full A UI with module fonts (no Montserrat 12).
+#   W4 = rotation, W5 = no rotation
 include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=66 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: M66-font-fg20
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=5 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: W5-full-modulefonts
 
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=67 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: M67-font-dinish
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=4 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: W4-full-modulefonts-rot
 
   - board: eyelash_nano
     shield: sofle_trackball_right
