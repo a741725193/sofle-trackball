@@ -1,26 +1,20 @@
 ﻿---
-# TEST-LCD: single-letter modifier keys.
-#   AB1 = FG_Medium_20, no rotation   <-- primary
-#   AB2 = FG_Medium_26, no rotation
-#   AB3 = FG_Medium_20, rotated
+# TEST-LCD final A UI (diagnostics removed).
+#   FINAL      = A Industrial, 240x280, no rotation
+#   FINAL-ICON = same + the bluetooth rune drawn in the header
+#   RIGHT      = right half, peripheral role
 include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=5 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: AB1-letters20
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: FINAL-A
 
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=75 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: AB2-letters26
-
-  - board: eyelash_nano
-    shield: prospector_adapter dongle-lcd
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_DIAG_LEVEL=4 -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: AB3-letters20-rot
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_THEME=y -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_STYLE=0 -DCONFIG_ZMK_DONGLE_LCD_A_RED_ACTIVE=y -DCONFIG_ZMK_DONGLE_LCD_A_BT_ICON=y -DCONFIG_ZMK_WPM=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: FINAL-A-icon
 
   - board: eyelash_nano
     shield: sofle_trackball_right
