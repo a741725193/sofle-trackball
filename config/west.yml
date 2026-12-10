@@ -73,7 +73,7 @@ manifest:
 
     # ---- TEST-LCD: receiver (dongle) shield, referenced as a module ----
     # prospector_adapter provides the ST7789 panel wiring; ZMK-DONGLE-LCD
-    # provides the dongle-lcd shield and the portrait A UI. Both are used as
+    # provides the dongle-lcd shield. Both are used as
     # modules only; their own config/ directories are not used here.
     # tps43-input-module defines the ZMK_TPS43_* symbols enabled by the
     # dongle shield conf.
@@ -85,7 +85,7 @@ manifest:
       revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
     - name: ZMK-DONGLE-LCD
       remote: a741725193
-      revision: 4cc62fc8f60832c01aa8c64ae77950124771ef09
+      revision: 3ad280fdc3fe927ea83c6cc146d048070918f2c6
 
 
 
