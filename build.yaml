@@ -7,13 +7,13 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
     artifact-name: dongle-lcd
 
-  # Portrait bring-up step 1: static four-corner test pattern.
-  # Expected: red top-left, green top-right, blue bottom-left, yellow
-  # bottom-right, "PORTRAIT / 240 x 280" in the centre.
+  # Portrait status screen (steps 1-6). The takeover approach keeps the
+  # Prospector screen allocated but hidden, so use a larger LVGL pool than
+  # the stock 32 KB.
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_MINIMAL=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_MINIMAL=y -DCONFIG_LV_Z_MEM_POOL_SIZE=40960 -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
     artifact-name: dongle-lcd-portrait-minimal
 
   - board: eyelash_nano
