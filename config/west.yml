@@ -81,11 +81,11 @@ manifest:
       remote: tokyo2006
       revision: feat/tps43-split-relay-main
     - name: prospector-zmk-module
-      remote: tokyo2006
-      revision: 7d366f3aa86d61603f3f7cd0c1d02b290d5c5ec2
+      remote: a741725193
+      revision: e1ef6949e32b49c858a921402871d65b44ab7858
     - name: ZMK-DONGLE-LCD
       remote: a741725193
-      revision: f391f599ba74c65b4690a00269dbdb326d7cca49
+      revision: 87fcf743fd2a187760296c10c76cdcd42c3480e6
 
 
 
