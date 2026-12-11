@@ -4,17 +4,16 @@ include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_PROSPECTOR_STATUS_SCREEN_OPERATOR=y
     artifact-name: dongle-lcd
 
-  # Portrait status screen (steps 1-6). The takeover approach keeps the
-  # Prospector screen allocated but hidden, so use a larger LVGL pool than
-  # the stock 32 KB.
+  # Single-tree portrait Operator layout: reuse the Prospector widgets,
+  # repositioned for 240x280. No takeover screen, no duplicate object tree.
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_MINIMAL=y -DCONFIG_LV_Z_MEM_POOL_SIZE=40960 -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: dongle-lcd-portrait-minimal
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_ORIENTATION=y -DCONFIG_PROSPECTOR_STATUS_SCREEN_OPERATOR_PORTRAIT=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    artifact-name: dongle-lcd-portrait-operator
 
   - board: eyelash_nano
     shield: sofle_trackball_right
