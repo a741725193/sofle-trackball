@@ -12,7 +12,7 @@ include:
   - board: eyelash_nano
     shield: prospector_adapter dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_ORIENTATION=y -DCONFIG_PROSPECTOR_STATUS_SCREEN_OPERATOR_PORTRAIT=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_ORIENTATION=y -DCONFIG_PROSPECTOR_STATUS_SCREEN_OPERATOR_PORTRAIT=y -DCONFIG_ZMK_HID_INDICATORS=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
     artifact-name: dongle-lcd-portrait-operator
 
   - board: eyelash_nano
