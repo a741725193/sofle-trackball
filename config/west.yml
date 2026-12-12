@@ -82,7 +82,7 @@ manifest:
       revision: feat/tps43-split-relay-main
     - name: prospector-zmk-module
       remote: a741725193
-      revision: bc385695eb47511d429a19d562781134ced97573
+      revision: 6cf3c833d6fb07e6140da91c71d51ec6746fe5ac
     - name: ZMK-DONGLE-LCD
       remote: a741725193
       revision: 003f53ac31b01f6104b6bde362659e3a1b7de3bd
