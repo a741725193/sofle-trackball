@@ -72,20 +72,18 @@ manifest:
       revision: v4.0
 
     # ---- TEST-LCD: receiver (dongle) shield, referenced as a module ----
-    # prospector_adapter provides the ST7789 panel wiring; ZMK-DONGLE-LCD
-    # provides the dongle-lcd shield. Both are used as
-    # modules only; their own config/ directories are not used here.
+    # ZMK-DONGLE-LCD provides the receiver role, mock kscan, split pointer,
+    # battery RGB, ST7789 driver/panel/backlight, LVGL, portrait UI and the
+    # 5 host profiles. The keyboard repository keeps its matrix transform,
+    # physical layout, encoder/sensors, keymap, layer names and half count.
     # tps43-input-module defines the ZMK_TPS43_* symbols enabled by the
     # dongle shield conf.
     - name: tps43-input-module
       remote: tokyo2006
       revision: feat/tps43-split-relay-main
-    - name: prospector-zmk-module
-      remote: a741725193
-      revision: 6e864a083c232b439daf02a157a1fd508910ac27
     - name: ZMK-DONGLE-LCD
       remote: a741725193
-      revision: 8124ca70cb6c0f45bc01b19a51ebbf38f8e90d66
+      revision: 6b2692b5980d12529212f90b85b3c17ef1e9bfe4
 
 
 

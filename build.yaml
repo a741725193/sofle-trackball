@@ -1,19 +1,15 @@
 ---
-# Receiver + right half, module's own status screen (no custom UI).
+# Sofle Trackball build matrix.
+#
+# The dongle target combines the keyboard's thin dongle shield (matrix
+# transform, physical layout, encoder/sensors, name, half count) with the
+# dongle-lcd shield from ZMK-DONGLE-LCD (receiver + ST7789 + portrait UI).
 include:
   - board: eyelash_nano
-    shield: prospector_adapter dongle-lcd
+    shield: sofle_trackball_dongle dongle-lcd
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_PROSPECTOR_STATUS_SCREEN_OPERATOR=y
-    artifact-name: dongle-lcd
-
-  # Single-tree portrait Operator layout: reuse the Prospector widgets,
-  # repositioned for 240x280. No takeover screen, no duplicate object tree.
-  - board: eyelash_nano
-    shield: prospector_adapter dongle-lcd
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n -DCONFIG_ZMK_DONGLE_LCD_PORTRAIT_ORIENTATION=y -DCONFIG_PROSPECTOR_STATUS_SCREEN_OPERATOR_PORTRAIT=y -DCONFIG_ZMK_HID_INDICATORS=y -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-multiple-definition
-    artifact-name: dongle-lcd-portrait-operator
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
+    artifact-name: dongle-lcd-portrait
 
   - board: eyelash_nano
     shield: sofle_trackball_right
