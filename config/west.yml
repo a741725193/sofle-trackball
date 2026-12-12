@@ -83,7 +83,7 @@ manifest:
       revision: feat/tps43-split-relay-main
     - name: ZMK-DONGLE-LCD
       remote: a741725193
-      revision: 6b2692b5980d12529212f90b85b3c17ef1e9bfe4
+      revision: a0de792a34fbdd4c1b254c53d14c8f031702e548
 
 
 
